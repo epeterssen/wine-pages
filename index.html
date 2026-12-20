@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no,address=no,email=no,date=no">
 <title>Wine Classifications</title>
@@ -18,6 +19,16 @@ h1{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.2;m
 .filter{font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1 1 160px;max-width:280px}
 .filter:focus{outline:none;border-color:var(--accent)}
 .count,.key{font-size:.8rem;color:var(--muted)}
+.tools .sw{margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:0;border-left:1px solid var(--line);padding:3px 10px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.sw{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.8rem;color:var(--muted);background:none;border:0;padding:0;cursor:pointer}
+.sw i{position:relative;width:32px;height:18px;border-radius:9px;background:var(--line);transition:background .15s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:left .15s}
+.sw[aria-checked="true"]{color:var(--accent)}.sw[aria-checked="true"] i{background:var(--accent)}.sw[aria-checked="true"] i::after{left:16px}
+table.no2 tr>:nth-child(2){display:none}
 .key{margin-left:auto}
 .scroll{flex:0 1 auto;min-height:0;overflow:auto;border:1px solid var(--line);background:var(--surface)}
 table{border-collapse:collapse;font-size:.85rem}
@@ -33,434 +44,434 @@ mark{background:color-mix(in srgb,var(--accent) 25%,transparent);color:inherit;b
 <body>
 <div class="wrap">
 <h1>Bordeaux Classifications</h1>
-<div class="tools"><input type="search" class="filter" placeholder="Filter…" aria-label="Filter estates" title="Commas combine terms, e.g. pauillac, second"><span class="count"></span></div>
+<div class="tools"><input type="search" class="filter" placeholder="Filter…" aria-label="Filter estates" title="Commas combine terms, e.g. pauillac, second"><span class="count"></span><button type="button" class="sw" role="switch" aria-checked="false" title="Show or hide the Second Wine column"><i></i>Second wine</button><span class="seg" role="group" aria-label="Classification"><button type="button" data-c="1855" aria-pressed="true">1855</button><button type="button" data-c="Cru Bourgeois" aria-pressed="true">Cru Bourgeois</button><button type="button" data-c="Saint-Émilion" aria-pressed="true">Saint-Émilion</button><button type="button" data-c="" aria-pressed="true">Other</button></span></div>
 <div class="scroll">
 <table>
-<thead><tr><th>#</th><th>Estate</th><th>Commune</th><th>AOC</th><th>Sub-Region</th><th>Region</th><th>Classification</th><th>Level</th><th>Second Wine</th><th>Notes</th></tr></thead>
+<thead><tr><th>Estate</th><th>Second Wine</th><th>Commune</th><th>AOC</th><th>Sub-Region</th><th>Region</th><th>Classification</th><th>Level</th></tr></thead>
 <tbody>
-<tr><td class="n">1</td><td class="e">Château Haut-Brion</td><td></td><td>Pessac-Léognan, in Graves</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td><td>Le Clarence de Haut-Brion</td><td></td></tr>
-<tr><td class="n">2</td><td class="e">Château Lafite Rothschild</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td><td>Carruades de Lafite-Rothschild</td><td>“first of the Firsts”</td></tr>
-<tr><td class="n">3</td><td class="e">Château Latour</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td><td>Les Forts de Latour</td><td></td></tr>
-<tr><td class="n">4</td><td class="e">Château Margaux</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td><td>Pavillon Rouge de Château Margaux</td><td></td></tr>
-<tr><td class="n">5</td><td class="e">Château Mouton Rothschild</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td><td>Le Petit Mouton de Mouton Rothschild</td><td></td></tr>
-<tr><td class="n">6</td><td class="e">Château Brane-Cantenac</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Baron de Brane</td><td></td></tr>
-<tr><td class="n">7</td><td class="e">Château Cos d’Estournel</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Les Pagodes de Cos</td><td>2018:95/</td></tr>
-<tr><td class="n">8</td><td class="e">Château Ducru-Beaucaillou</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>La Croix de Beaucaillou</td><td></td></tr>
-<tr><td class="n">9</td><td class="e">Château Durfort-Vivens</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Vivens de Durfort-Vivens</td><td></td></tr>
-<tr><td class="n">10</td><td class="e">Château Gruaud-Larose</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Sarget de Gruaud-Larose</td><td></td></tr>
-<tr><td class="n">11</td><td class="e">Château Lascombes</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Chevalier de Lascombes</td><td></td></tr>
-<tr><td class="n">12</td><td class="e">Château Léoville-Barton</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>La Réserve de Léoville Barton</td><td></td></tr>
-<tr><td class="n">13</td><td class="e">Château Léoville-Las-Cases</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Le Petit Lion de Marquis de las Cases (replaced Clos du Marquis since 2007)</td><td></td></tr>
-<tr><td class="n">14</td><td class="e">Château Léoville-Poyferré</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Château Moulin Riche</td><td></td></tr>
-<tr><td class="n">15</td><td class="e">Château Montrose</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>La Dame de Montrose</td><td></td></tr>
-<tr><td class="n">16</td><td class="e">Château Pichon Baron</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Les Tourelles de Longueville</td><td>/good</td></tr>
-<tr><td class="n">17</td><td class="e">Château Pichon Longueville Comtesse de Lalande</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Reserve de la Comtesse</td><td></td></tr>
-<tr><td class="n">18</td><td class="e">Château Rauzan-Gassies</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Chevalier de Rauzan-Gassies (previously Enclos de Moncabon)</td><td></td></tr>
-<tr><td class="n">19</td><td class="e">Château Rauzan-Ségla</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td><td>Ségla</td><td></td></tr>
-<tr><td class="n">20</td><td class="e">Château Boyd-Cantenac</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Jacques Boyd</td><td></td></tr>
-<tr><td class="n">21</td><td class="e">Château Calon-Ségur</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Château Marquis de Calon</td><td></td></tr>
-<tr><td class="n">22</td><td class="e">Château Cantenac-Brown</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Brio de Cantenac-Brown</td><td>2004:89</td></tr>
-<tr><td class="n">23</td><td class="e">Château Desmirail</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Initial de Desmirail</td><td></td></tr>
-<tr><td class="n">24</td><td class="e">Château d’Issan</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Blason d'Issan</td><td></td></tr>
-<tr><td class="n">25</td><td class="e">Château Ferrière</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Les Remparts de Ferrière</td><td></td></tr>
-<tr><td class="n">26</td><td class="e">Château Giscours</td><td>Labarde</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>La Sirène de Giscours</td><td></td></tr>
-<tr><td class="n">27</td><td class="e">Château Kirwan</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Les Charmes de Kirwan</td><td></td></tr>
-<tr><td class="n">28</td><td class="e">Château Lagrange</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Les Fiefs de Lagrange</td><td></td></tr>
-<tr><td class="n">29</td><td class="e">Château La Lagune</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Moulin de la Lagune</td><td></td></tr>
-<tr><td class="n">30</td><td class="e">Château Langoa-Barton</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Lady Langoa</td><td></td></tr>
-<tr><td class="n">31</td><td class="e">Château Malescot St.-Exupéry</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>La Dame de Malescot</td><td></td></tr>
-<tr><td class="n">32</td><td class="e">Château Marquis d’Alesme</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Marquise d'Alesme</td><td></td></tr>
-<tr><td class="n">33</td><td class="e">Château Palmer</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td><td>Alter Ego de Palmer</td><td></td></tr>
-<tr><td class="n">34</td><td class="e">Château Beychevelle</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Amiral de Beychevelle</td><td></td></tr>
-<tr><td class="n">35</td><td class="e">Château Branaire-Ducru</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Duluc de Branaire-Ducru</td><td></td></tr>
-<tr><td class="n">36</td><td class="e">Château Duhart-Milon</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Moulin de Duhart</td><td></td></tr>
-<tr><td class="n">37</td><td class="e">Château Lafon-Rochet</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Les Pélerins de Lafon-Rochet</td><td></td></tr>
-<tr><td class="n">38</td><td class="e">Château La Tour-Carnet</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Les Douves de Carnet</td><td></td></tr>
-<tr><td class="n">39</td><td class="e">Château Marquis-de-Terme</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Les Gondats de Marquis de Terme</td><td></td></tr>
-<tr><td class="n">40</td><td class="e">Château Pouget</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Antoine Pouget</td><td></td></tr>
-<tr><td class="n">41</td><td class="e">Château Prieuré-Lichine</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>La Cloître Prieuré-Lichine</td><td></td></tr>
-<tr><td class="n">42</td><td class="e">Château St.-Pierre</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Esprit de Saint-Pierre</td><td></td></tr>
-<tr><td class="n">43</td><td class="e">Château Talbot</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td><td>Connétable de Talbot</td><td></td></tr>
-<tr><td class="n">44</td><td class="e">Château Batailley</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Lions de Batailley</td><td></td></tr>
-<tr><td class="n">45</td><td class="e">Château Belgrave</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Diane de Belgrave</td><td></td></tr>
-<tr><td class="n">46</td><td class="e">Château Cantemerle</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Les Allées de Cantemerle</td><td>80</td></tr>
-<tr><td class="n">47</td><td class="e">Château Clerc-Milon</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Pastourelle de Clerc Milon</td><td></td></tr>
-<tr><td class="n">48</td><td class="e">Château Cos Labory</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Le Charme Labory</td><td></td></tr>
-<tr><td class="n">49</td><td class="e">Château Croizet-Bages</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>La Tourelle de Croizet-Bages</td><td></td></tr>
-<tr><td class="n">50</td><td class="e">Château d’Armailhac</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>-</td><td></td></tr>
-<tr><td class="n">51</td><td class="e">Château Dauzac</td><td>Labarde</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>La Bastide de Dauzac</td><td></td></tr>
-<tr><td class="n">52</td><td class="e">Château de Camensac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>La Closerie de Camensac</td><td></td></tr>
-<tr><td class="n">53</td><td class="e">Château du Tertre</td><td>Aesac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Les Hauts du Tertre</td><td></td></tr>
-<tr><td class="n">54</td><td class="e">Château Grand-Puy-Ducasse</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Prélude à Grand-Puy Ducasse</td><td></td></tr>
-<tr><td class="n">55</td><td class="e">Château Grand-Puy-Lacoste</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Lacoste-Borie</td><td></td></tr>
-<tr><td class="n">56</td><td class="e">Château Haut-Bages-Libéral</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>La Chapelle de Bages</td><td></td></tr>
-<tr><td class="n">57</td><td class="e">Château Haut-Batailley</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Château La Tour l'Aspic</td><td></td></tr>
-<tr><td class="n">58</td><td class="e">Château Lynch-Bages</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Echo de Lynch-Bages</td><td></td></tr>
-<tr><td class="n">59</td><td class="e">Château Lynch-Moussas</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Les Hauts de Lynch-Moussas</td><td></td></tr>
-<tr><td class="n">60</td><td class="e">Château Pédesclaux</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Fleur de Pédesclaux</td><td></td></tr>
-<tr><td class="n">61</td><td class="e">Château Pontet-Canet</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td><td>Les Hauts de Pontet-Canet</td><td></td></tr>
-<tr><td class="n">62</td><td class="e">Château d’agassac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">63</td><td class="e">Château Arnauld</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">64</td><td class="e">Château Belle-Vue</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">65</td><td class="e">Château Cambon la Pelouse</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">66</td><td class="e">Château Charmail</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">67</td><td class="e">Château MalesCasse</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">68</td><td class="e">Château de Malleret</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">69</td><td class="e">Château du Taillan</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">70</td><td class="e">Château Lestage</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">71</td><td class="e">Château d’Arsac</td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">72</td><td class="e">Château Paveil de Luze</td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">73</td><td class="e">Château le Boscq</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td>92</td></tr>
-<tr><td class="n">74</td><td class="e">Château le Crock</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">75</td><td class="e">Château Lilian Ladouys</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td><td></td><td></td></tr>
-<tr><td class="n">76</td><td class="e">Château La Branne</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">77</td><td class="e">Château La Cardonne</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">78</td><td class="e">Château Castera</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">79</td><td class="e">Château Fleur La Mothe</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">80</td><td class="e">Château Greysac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">81</td><td class="e">Château Laujac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">82</td><td class="e">Château Lousteauneuf</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">83</td><td class="e">Château Noaillac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">84</td><td class="e">Château Pierre De Montignac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">85</td><td class="e">Château Poitevin</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">86</td><td class="e">Château Preuillac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">87</td><td class="e">Château Saint Hilaire</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">88</td><td class="e">Château Tour Seran</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">89</td><td class="e">Château Les Tuileries</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">90</td><td class="e">Château Balac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">91</td><td class="e">Château Beaumont</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">92</td><td class="e">Château Bel Air Gloria</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">93</td><td class="e">Château Bernadotte</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">94</td><td class="e">Château Bibian</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">95</td><td class="e">Château Du Cartillon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">96</td><td class="e">Château Cissac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">97</td><td class="e">Château Clement Pichon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">98</td><td class="e">Château Dillon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">99</td><td class="e">Château Doyac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">100</td><td class="e">Château Fontesteau</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">101</td><td class="e">Château Labat</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">102</td><td class="e">Château Lamothe Bergeron</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">103</td><td class="e">Château Larose Perganson</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">104</td><td class="e">Château Larose Trintaudon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">105</td><td class="e">Château Lestage Simon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">106</td><td class="e">Château Meyre</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">107</td><td class="e">Château Du Moulin Rouge</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">108</td><td class="e">Château Paloumey</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">109</td><td class="e">Château Peyrabon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">110</td><td class="e">Château Peyrat Fourthon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">111</td><td class="e">Château Pontoise Cabarrus</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">112</td><td class="e">Château Ramage La Batisse</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">113</td><td class="e">Château Du Retout</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">114</td><td class="e">Château Reysson</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">115</td><td class="e">Château Cap Leon Veyrin</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">116</td><td class="e">Château Fonreaud</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">117</td><td class="e">Château Fourcas Borie</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">118</td><td class="e">Château Reverdi</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">119</td><td class="e">Château Saransot Dupre</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">120</td><td class="e">Château Biston Brillette</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">121</td><td class="e">Château Caroline</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">122</td><td class="e">Château Lalaudey</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">123</td><td class="e">Château La Mouline</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">124</td><td class="e">Château Deyrem Valentin</td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">125</td><td class="e">Château Mongravey</td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">126</td><td class="e">Château La Tour De Mons</td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">127</td><td class="e">Château De Côme</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">128</td><td class="e">Château Laffitte Carcasset</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">129</td><td class="e">Château Petit Bocq</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">130</td><td class="e">Château Serilhan</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">131</td><td class="e">Château Tour Des Termes</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td><td></td><td></td></tr>
-<tr><td class="n">132</td><td class="e">Château Les Anguilleys</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">133</td><td class="e">Château D’Argan</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">134</td><td class="e">Château L’Argenteyre</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">135</td><td class="e">Château Beauvillage</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">136</td><td class="e">Château Begadanet</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">137</td><td class="e">Château Bellegrave</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">138</td><td class="e">Château Bellerive</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">139</td><td class="e">Château Bellevue</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">140</td><td class="e">Château De Bensse</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">141</td><td class="e">Château Bessan Segur</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">142</td><td class="e">Château Blaignan</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">143</td><td class="e">Château Bois Mondont Saint Germain</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">144</td><td class="e">Château Le Bourdieu</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">145</td><td class="e">Château Bournac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">146</td><td class="e">Château Des Brousteras</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">147</td><td class="e">Château Des Cabans</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">148</td><td class="e">Château Campillot</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">149</td><td class="e">Château Cangruey</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">150</td><td class="e">Château Carcanieux</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">151</td><td class="e">Château La Chandelliere</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">152</td><td class="e">Château Chantemerle</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">153</td><td class="e">Château La Clare</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">154</td><td class="e">Château Clement Saint Jean</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">155</td><td class="e">Château Côtes De Blaignan</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">156</td><td class="e">Château De La Croix</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">157</td><td class="e">Château Escot</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">158</td><td class="e">Château D’Escurac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">159</td><td class="e">Château L’Estran</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">160</td><td class="e">Château Fontis</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">161</td><td class="e">Château La France Delhomme</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">162</td><td class="e">Château Gemeillan</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">163</td><td class="e">Château La Gorce</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">164</td><td class="e">Château La Gorre</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">165</td><td class="e">Château La Grange De Bessan</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">166</td><td class="e">Château Les Granges De Civrac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">167</td><td class="e">Château Des Granges D’Or</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">168</td><td class="e">Château Gravat</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">169</td><td class="e">Château La Gravette Lacombe</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">170</td><td class="e">Château Griviere</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">171</td><td class="e">Château Haut Bana</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">172</td><td class="e">Château Haut Barrail</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">173</td><td class="e">Château Haut Canteloup</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">174</td><td class="e">Château Haut Maurac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">175</td><td class="e">Château Haut Myles</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">176</td><td class="e">Château Haut Queyran</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">177</td><td class="e">Château Hourbanon</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">178</td><td class="e">Château Labadie</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">179</td><td class="e">Château Lacombe Noaillac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">180</td><td class="e">Château Ladignac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">181</td><td class="e">Château Lalande D’Auvion</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">182</td><td class="e">Château Lassus</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">183</td><td class="e">Château Les Lattes</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">184</td><td class="e">Château Leboscq</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">185</td><td class="e">Château Lestruelle</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">186</td><td class="e">Château Loirac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">187</td><td class="e">Château Maison Blanche</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">188</td><td class="e">Château Mareil</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">189</td><td class="e">Château Mazails</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">190</td><td class="e">Château Meric</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">191</td><td class="e">Château Les Moines</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">192</td><td class="e">Château Moulin De Bel Air</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">193</td><td class="e">Château Moulin De Canhaut</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">194</td><td class="e">Château Moulin De L’Abbaye</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">195</td><td class="e">Château Moulin De Taffard</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">196</td><td class="e">Château Les Mourlanes</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">197</td><td class="e">Château Nouret</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">198</td><td class="e">Château De Panigon</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">199</td><td class="e">Château Patache D’Aux</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">200</td><td class="e">Château Du Perier</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">201</td><td class="e">Château Pey De Pont</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">202</td><td class="e">Château La Pirouette</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">203</td><td class="e">Château Plagnac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">204</td><td class="e">Château Pontet Barrail</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">205</td><td class="e">Château Pontey</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">206</td><td class="e">Château Ramafort</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">207</td><td class="e">Château La Raze Beauvallet</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">208</td><td class="e">Château La Ribaud</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">209</td><td class="e">Château Ricaudet</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">210</td><td class="e">Château La Roque De By</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">211</td><td class="e">Château Roquegrave</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">212</td><td class="e">Château Rousseau De Sipian</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">213</td><td class="e">Château Saint Aubin</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">214</td><td class="e">Château Saint Bonnet</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">215</td><td class="e">Château Saint Christoly</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">216</td><td class="e">Château Saint Christophe</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">217</td><td class="e">Château Segue Longue Monnier</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">218</td><td class="e">Château Le Temple</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">219</td><td class="e">Château Tour Castillon</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">220</td><td class="e">Château Tour Prignac</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">221</td><td class="e">Château Tour Saint Bonnet</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">222</td><td class="e">Château Tour Saint Vincent</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">223</td><td class="e">Château Des Tourelles</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">224</td><td class="e">Château De Tourteyron</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">225</td><td class="e">Château Les Tresquots</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">226</td><td class="e">Château Les Trois Manoirs</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">227</td><td class="e">Château Troussas</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">228</td><td class="e">Château La Valiere</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">229</td><td class="e">Château Vernous</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">230</td><td class="e">Château Le Vieux Fort</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">231</td><td class="e">Château Vieux Robin</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">232</td><td class="e">Château Le Vieux Serestin</td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">233</td><td class="e">Château D’Arcins</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">234</td><td class="e">Château D’Aurilhac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">235</td><td class="e">Château Barateau</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">236</td><td class="e">Château Barreyres</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">237</td><td class="e">Château Bellegrave Du Poujeau</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">238</td><td class="e">Château Beyzac Clos La Boheme</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">239</td><td class="e">Château Le Bourdieu Vertheuil</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">240</td><td class="e">Château De Braude</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">241</td><td class="e">Château De Cartujac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">242</td><td class="e">Château Corconnac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">243</td><td class="e">Château Croix Du Trale</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">244</td><td class="e">Château Dasvin Bel Air</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">245</td><td class="e">Château Devise D’Ardilley</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">246</td><td class="e">Château Duthil</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">247</td><td class="e">Château La Fon Du Berger</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">248</td><td class="e">Château Fonpiqueyre</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">249</td><td class="e">Château De Gironville</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">250</td><td class="e">Château Grand Clapeau Olivier</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">251</td><td class="e">Château Grand Medoc</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">252</td><td class="e">Château Grandis</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">253</td><td class="e">Château D’Hanteillan</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">254</td><td class="e">Château Haut Beyzac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">255</td><td class="e">Château Haut Logat</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">256</td><td class="e">Château Haut Madrac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">257</td><td class="e">Château Laborde</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">258</td><td class="e">Château Lacour Jacquet</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">259</td><td class="e">Château Lamothe-Cissac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">260</td><td class="e">Château Landat</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">261</td><td class="e">Château La Lauzette Declercq</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">262</td><td class="e">Château Liversan</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">263</td><td class="e">Château Magnol</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">264</td><td class="e">Château Martin</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">265</td><td class="e">Château Maucamps</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">266</td><td class="e">Château Maurac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">267</td><td class="e">Château Miqueu</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">268</td><td class="e">Château Le Monteil D’Arsac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">269</td><td class="e">Château Moulin De Blanchon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">270</td><td class="e">Château Moulin Des Moines</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">271</td><td class="e">Château Muret</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">272</td><td class="e">Château Peyredon Lagravette</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">273</td><td class="e">Château Prieure De Beyzac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">274</td><td class="e">Château Puy Castera</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">275</td><td class="e">Château Du Raux</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">276</td><td class="e">Château Rollin</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">277</td><td class="e">Château Saint Ahon</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">278</td><td class="e">Château Saint Paul</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">279</td><td class="e">Château Senilhac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">280</td><td class="e">Château La Tonnelle</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">281</td><td class="e">Château Tour Du Haut Moulin</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">282</td><td class="e">Château Tour Saint Joseph</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">283</td><td class="e">Château Tourteran</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">284</td><td class="e">Château Victoria</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">285</td><td class="e">Château Vieux Landat</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">286</td><td class="e">Château De Villambis</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">287</td><td class="e">Château Capdet</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">288</td><td class="e">Château Donissan</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">289</td><td class="e">Château L’Ermitage</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">290</td><td class="e">Château Lafon</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">291</td><td class="e">Château Lalande</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">292</td><td class="e">Château Liouner</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">293</td><td class="e">Château Semeillan-Mazeau</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">294</td><td class="e">Château Vieux Moulin</td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">295</td><td class="e">Château Bellevue De Tayac</td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">296</td><td class="e">Château La Fortune</td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">297</td><td class="e">Château Pontac Lynch</td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">298</td><td class="e">Château Chemin Royal</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">299</td><td class="e">Château Duplessis</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">300</td><td class="e">Château Guitignan</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">301</td><td class="e">Château Myon De L’Enclos</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">302</td><td class="e">Château Pomeys</td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">303</td><td class="e">Château Plantey</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">304</td><td class="e">Château La Commanderie</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">305</td><td class="e">Château Coutelin Merville</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">306</td><td class="e">Château Picard</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">307</td><td class="e">Château Plantier Rose</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">308</td><td class="e">Château Saint Pierre De Corbian</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">309</td><td class="e">Château Tour De Pez</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n">310</td><td class="e">Château Tour Saint Fort</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td><td></td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Figeac</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés A</td><td>Petit-Figeac (formerly La Grange Neuve de Figeac)</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Pavie</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés A</td><td>Aromes de Pavie; Château Tour Simard</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Beau-Séjour Bécot</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Tournelle de Beau-Séjour Bécot; La Gomerie (garage wine); Mademoiselle La Gomerie</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Beauséjour Duffau-Lagarrosse</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Croix de Beauséjour</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Bélair-Monange</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Annonce de Bélair-Monange</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Canon</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Croix Canon</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Canon la Gaffelière</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Côte Mignon La Gaffelière</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Clos Fourtet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Closerie de Fourtet</td><td></td></tr>
-<tr><td class="n"></td><td class="e">La Mondotte</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Larcis Ducasse</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Murmure de Larcis Ducasse</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Pavie Macquin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Les Chênes de Macquin</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Trolong Mondot</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Mondot</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Trottevieille</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Dame de Trottevieille</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Valandraud</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td><td>Virginie de Valandraud</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Badette</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Badette Cuvée Prestige</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Balestard la Tonnelle</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Angelots de Balestard</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Barde-Haut</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Terrasses de Barde-Haut</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Bellefont Belcier</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Menuts de Bellefont Belcier</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Bellevue</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Tours de Bellevue</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Berliquet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Ailes de Berliquet</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Boutisse</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Cadrans de Boutisse</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Cadet-Bon</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Cadets de Bon</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Cap de Mourlin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Cap d'Or de Mourlin</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Chauvin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Folie de Chauvin</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Clos de Sarpe</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Charles de Sarpe</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Corbin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Divin de Corbin</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Corbin Michotte</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Croix de Labrie</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Chapelle de Labrie</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Côte de Baleau</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Hauts de Baleau</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Dassault</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>D de Dassault</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Destieux</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Faugères</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Haut Faugères</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Fleur Cardinale</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Intuition de Fleur Cardinale</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Fombrauge</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Magrez Fombrauge</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Fonplégade</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Fleur de Fonplégade</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Fonroque</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Château Cartier</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Franc Mayne</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Cèdres de Franc Mayne</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Grand Corbin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Charmes de Grand Corbin</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Grand Corbin-Despagne</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Petit Corbin-Despagne</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Grand Mayne</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Plantes de Grand Mayne</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Guadet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Haut-Sarpe</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Château Haut-Sarpe Cuvée Prestige</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Jean Faure</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>La Réserve de Jean Faure</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château La Fleur Morange</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Mathilde de la Fleur Morange</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Laniote</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Larmande</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Hauts de Larmande</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Laroque</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Tours de Laroque</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Laroze</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Hauts de Laroze</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Le Prieuré</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Confidences du Prieuré</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Mangot</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Todeschini</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Monbousquet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Angelique de Monbousquet</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Montlabert</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Douves de Montlabert</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Montlisse</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Moulin du Cadet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Peby Faugères</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Petit Faurie de Soutard</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Ripeau</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Second de Ripeau</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Rochebelle</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Rol Valentin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Saint-Georges-Cote-Pavie</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Sansonnet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Soutard</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Jardins de Soutard</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Tour Baladoz</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Tour Saint-Christophe</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Terrasses de Saint-Christophe</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Villemaurine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Angelots de Villemaurine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Yon-Figeac</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Roches de Yon-Figeac</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château de Ferrand</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Le Différent de Château de Ferrand</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château de Pressac</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Tour de Pressac</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château la Commanderie</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château la Confession</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château la Couspaude</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>La Couspaude Cuvée Tradition</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château la Croizille</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château la Dominique</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Relais de la Dominique</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château la Marzelle</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Prieuré la Marzelle</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château la Serre</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château la Tour Figeac</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>L’Esquisse de la Tour Figeac</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château le Chatelet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Clos Badon Thunevin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Clos Dubreuil</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Anna de Clos Dubreuil</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Clos Saint-Julien</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Siran</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Clos de l'Oratoire</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Hauts de l'Oratoire</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Clos des Jacobins</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Cordeliers de Clos des Jacobins</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Couvent des Jacobins</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Confidences du Couvent</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Lassegue</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td><td>Les Cadrans de Lassègue</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Pétrus</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 4k</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Le Pin</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 4k</td><td>Trilogie de Le Pin</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Saute-Loup Réserve de la Famille</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 1k</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Lafleur</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 1k</td><td>Les Pensées de Lafleur</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château La Violette</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 1k</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château L'Église Clinet</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 500</td><td>La Petite Église</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Trotanoy</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td><td>Espérance de Trotanoy</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Vieux Château Certan</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td><td>Gravette de Certan</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château La Conseillante</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td><td>Duo de Conseillante</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Clinet</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td><td>Fleur de Clinet</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château L'Évangile</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td><td>Blason de L'Évangile</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Gazin</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td><td>L'Hospitalet de Gazin</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Nénin</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td><td>Fugue de Nénin</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Beauregard</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td><td>Le Benjamin de Beauregard</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Rouget</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>Le Carillon de Rouget</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château La Pointe</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>La Pointe II</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Clos René</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château de Sales</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>Chantalouette</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Bourgneuf</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Certan de May</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château La Fleur-Pétrus</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Latour à Pomerol</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Hosanna</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Le Gay</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château La Fleur de Gay</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Bon Pasteur</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château La Croix de Gay</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
-<tr><td class="n"></td><td class="e">Château Lagrange</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td><td>No second wine</td><td></td></tr>
+<tr><td class="e" title="Second wine: Le Clarence de Haut-Brion">Château Haut-Brion</td><td>Le Clarence de Haut-Brion</td><td></td><td>Pessac-Léognan, in Graves</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td></tr>
+<tr><td class="e" title="Second wine: Carruades de Lafite-Rothschild">Château Lafite Rothschild</td><td>Carruades de Lafite-Rothschild</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Forts de Latour">Château Latour</td><td>Les Forts de Latour</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td></tr>
+<tr><td class="e" title="Second wine: Pavillon Rouge de Château Margaux">Château Margaux</td><td>Pavillon Rouge de Château Margaux</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td></tr>
+<tr><td class="e" title="Second wine: Le Petit Mouton de Mouton Rothschild">Château Mouton Rothschild</td><td>Le Petit Mouton de Mouton Rothschild</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>First-Growths / Premières Crus</td></tr>
+<tr><td class="e" title="Second wine: Baron de Brane">Château Brane-Cantenac</td><td>Baron de Brane</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Pagodes de Cos">Château Cos d’Estournel</td><td>Les Pagodes de Cos</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Croix de Beaucaillou">Château Ducru-Beaucaillou</td><td>La Croix de Beaucaillou</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Vivens de Durfort-Vivens">Château Durfort-Vivens</td><td>Vivens de Durfort-Vivens</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Sarget de Gruaud-Larose">Château Gruaud-Larose</td><td>Sarget de Gruaud-Larose</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Chevalier de Lascombes">Château Lascombes</td><td>Chevalier de Lascombes</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Réserve de Léoville Barton">Château Léoville-Barton</td><td>La Réserve de Léoville Barton</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Le Petit Lion de Marquis de las Cases (replaced Clos du Marquis since 2007)">Château Léoville-Las-Cases</td><td>Le Petit Lion de Marquis de las Cases (replaced Clos du Marquis since 2007)</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Château Moulin Riche">Château Léoville-Poyferré</td><td>Château Moulin Riche</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Dame de Montrose">Château Montrose</td><td>La Dame de Montrose</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Tourelles de Longueville">Château Pichon Baron</td><td>Les Tourelles de Longueville</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Reserve de la Comtesse">Château Pichon Longueville Comtesse de Lalande</td><td>Reserve de la Comtesse</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Chevalier de Rauzan-Gassies (previously Enclos de Moncabon)">Château Rauzan-Gassies</td><td>Chevalier de Rauzan-Gassies (previously Enclos de Moncabon)</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Ségla">Château Rauzan-Ségla</td><td>Ségla</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Second-Growths / Deuxièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Jacques Boyd">Château Boyd-Cantenac</td><td>Jacques Boyd</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Château Marquis de Calon">Château Calon-Ségur</td><td>Château Marquis de Calon</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Brio de Cantenac-Brown">Château Cantenac-Brown</td><td>Brio de Cantenac-Brown</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Initial de Desmirail">Château Desmirail</td><td>Initial de Desmirail</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Blason d'Issan">Château d’Issan</td><td>Blason d'Issan</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Remparts de Ferrière">Château Ferrière</td><td>Les Remparts de Ferrière</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Sirène de Giscours">Château Giscours</td><td>La Sirène de Giscours</td><td>Labarde</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Charmes de Kirwan">Château Kirwan</td><td>Les Charmes de Kirwan</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Fiefs de Lagrange">Château Lagrange</td><td>Les Fiefs de Lagrange</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Moulin de la Lagune">Château La Lagune</td><td>Moulin de la Lagune</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Lady Langoa">Château Langoa-Barton</td><td>Lady Langoa</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Dame de Malescot">Château Malescot St.-Exupéry</td><td>La Dame de Malescot</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Marquise d'Alesme">Château Marquis d’Alesme</td><td>Marquise d'Alesme</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Alter Ego de Palmer">Château Palmer</td><td>Alter Ego de Palmer</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Third-Growths / Troisièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Amiral de Beychevelle">Château Beychevelle</td><td>Amiral de Beychevelle</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Duluc de Branaire-Ducru">Château Branaire-Ducru</td><td>Duluc de Branaire-Ducru</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Moulin de Duhart">Château Duhart-Milon</td><td>Moulin de Duhart</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Pélerins de Lafon-Rochet">Château Lafon-Rochet</td><td>Les Pélerins de Lafon-Rochet</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Douves de Carnet">Château La Tour-Carnet</td><td>Les Douves de Carnet</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Gondats de Marquis de Terme">Château Marquis-de-Terme</td><td>Les Gondats de Marquis de Terme</td><td>Margaux</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Antoine Pouget">Château Pouget</td><td>Antoine Pouget</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Cloître Prieuré-Lichine">Château Prieuré-Lichine</td><td>La Cloître Prieuré-Lichine</td><td>Cantenac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Esprit de Saint-Pierre">Château St.-Pierre</td><td>Esprit de Saint-Pierre</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Connétable de Talbot">Château Talbot</td><td>Connétable de Talbot</td><td></td><td>St.-Julien</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fourth-Growths / Quatrièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Lions de Batailley">Château Batailley</td><td>Lions de Batailley</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Diane de Belgrave">Château Belgrave</td><td>Diane de Belgrave</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Allées de Cantemerle">Château Cantemerle</td><td>Les Allées de Cantemerle</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Pastourelle de Clerc Milon">Château Clerc-Milon</td><td>Pastourelle de Clerc Milon</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Le Charme Labory">Château Cos Labory</td><td>Le Charme Labory</td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Tourelle de Croizet-Bages">Château Croizet-Bages</td><td>La Tourelle de Croizet-Bages</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e">Château d’Armailhac</td><td>-</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Bastide de Dauzac">Château Dauzac</td><td>La Bastide de Dauzac</td><td>Labarde</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Closerie de Camensac">Château de Camensac</td><td>La Closerie de Camensac</td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Hauts du Tertre">Château du Tertre</td><td>Les Hauts du Tertre</td><td>Aesac</td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Prélude à Grand-Puy Ducasse">Château Grand-Puy-Ducasse</td><td>Prélude à Grand-Puy Ducasse</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Lacoste-Borie">Château Grand-Puy-Lacoste</td><td>Lacoste-Borie</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: La Chapelle de Bages">Château Haut-Bages-Libéral</td><td>La Chapelle de Bages</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Château La Tour l'Aspic">Château Haut-Batailley</td><td>Château La Tour l'Aspic</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Echo de Lynch-Bages">Château Lynch-Bages</td><td>Echo de Lynch-Bages</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Hauts de Lynch-Moussas">Château Lynch-Moussas</td><td>Les Hauts de Lynch-Moussas</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Fleur de Pédesclaux">Château Pédesclaux</td><td>Fleur de Pédesclaux</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e" title="Second wine: Les Hauts de Pontet-Canet">Château Pontet-Canet</td><td>Les Hauts de Pontet-Canet</td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>1855</td><td>Fifth-Growths / Cinquièmes Crus</td></tr>
+<tr><td class="e">Château d’agassac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château Arnauld</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château Belle-Vue</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château Cambon la Pelouse</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château Charmail</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château MalesCasse</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château de Malleret</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château du Taillan</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château Lestage</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château d’Arsac</td><td></td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château Paveil de Luze</td><td></td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château le Boscq</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château le Crock</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château Lilian Ladouys</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Exceptionnel</td></tr>
+<tr><td class="e">Château La Branne</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château La Cardonne</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Castera</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Fleur La Mothe</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Greysac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Laujac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Lousteauneuf</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Noaillac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Pierre De Montignac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Poitevin</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Preuillac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Saint Hilaire</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Tour Seran</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Les Tuileries</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Balac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Beaumont</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Bel Air Gloria</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Bernadotte</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Bibian</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Du Cartillon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Cissac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Clement Pichon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Dillon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Doyac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Fontesteau</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Labat</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Lamothe Bergeron</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Larose Perganson</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Larose Trintaudon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Lestage Simon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Meyre</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Du Moulin Rouge</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Paloumey</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Peyrabon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Peyrat Fourthon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Pontoise Cabarrus</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Ramage La Batisse</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Du Retout</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Reysson</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Cap Leon Veyrin</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Fonreaud</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Fourcas Borie</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Reverdi</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Saransot Dupre</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Biston Brillette</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Caroline</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Lalaudey</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château La Mouline</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Deyrem Valentin</td><td></td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Mongravey</td><td></td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château La Tour De Mons</td><td></td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château De Côme</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Laffitte Carcasset</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Petit Bocq</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Serilhan</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Tour Des Termes</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois Supérieur</td></tr>
+<tr><td class="e">Château Les Anguilleys</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château D’Argan</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château L’Argenteyre</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Beauvillage</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Begadanet</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Bellegrave</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Bellerive</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Bellevue</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château De Bensse</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Bessan Segur</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Blaignan</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Bois Mondont Saint Germain</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Le Bourdieu</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Bournac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Des Brousteras</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Des Cabans</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Campillot</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Cangruey</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Carcanieux</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Chandelliere</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Chantemerle</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Clare</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Clement Saint Jean</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Côtes De Blaignan</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château De La Croix</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Escot</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château D’Escurac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château L’Estran</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Fontis</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La France Delhomme</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Gemeillan</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Gorce</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Gorre</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Grange De Bessan</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Les Granges De Civrac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Des Granges D’Or</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Gravat</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Gravette Lacombe</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Griviere</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Bana</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Barrail</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Canteloup</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Maurac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Myles</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Queyran</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Hourbanon</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Labadie</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Lacombe Noaillac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Ladignac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Lalande D’Auvion</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Lassus</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Les Lattes</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Leboscq</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Lestruelle</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Loirac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Maison Blanche</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Mareil</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Mazails</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Meric</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Les Moines</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Moulin De Bel Air</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Moulin De Canhaut</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Moulin De L’Abbaye</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Moulin De Taffard</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Les Mourlanes</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Nouret</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château De Panigon</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Patache D’Aux</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Du Perier</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Pey De Pont</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Pirouette</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Plagnac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Pontet Barrail</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Pontey</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Ramafort</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Raze Beauvallet</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Ribaud</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Ricaudet</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Roque De By</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Roquegrave</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Rousseau De Sipian</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Saint Aubin</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Saint Bonnet</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Saint Christoly</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Saint Christophe</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Segue Longue Monnier</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Le Temple</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tour Castillon</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tour Prignac</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tour Saint Bonnet</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tour Saint Vincent</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Des Tourelles</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château De Tourteyron</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Les Tresquots</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Les Trois Manoirs</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Troussas</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Valiere</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Vernous</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Le Vieux Fort</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Vieux Robin</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Le Vieux Serestin</td><td></td><td></td><td>Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château D’Arcins</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château D’Aurilhac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Barateau</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Barreyres</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Bellegrave Du Poujeau</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Beyzac Clos La Boheme</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Le Bourdieu Vertheuil</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château De Braude</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château De Cartujac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Corconnac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Croix Du Trale</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Dasvin Bel Air</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Devise D’Ardilley</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Duthil</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Fon Du Berger</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Fonpiqueyre</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château De Gironville</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Grand Clapeau Olivier</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Grand Medoc</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Grandis</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château D’Hanteillan</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Beyzac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Logat</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Haut Madrac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Laborde</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Lacour Jacquet</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Lamothe-Cissac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Landat</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Lauzette Declercq</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Liversan</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Magnol</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Martin</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Maucamps</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Maurac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Miqueu</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Le Monteil D’Arsac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Moulin De Blanchon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Moulin Des Moines</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Muret</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Peyredon Lagravette</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Prieure De Beyzac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Puy Castera</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Du Raux</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Rollin</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Saint Ahon</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Saint Paul</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Senilhac</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Tonnelle</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tour Du Haut Moulin</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tour Saint Joseph</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tourteran</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Victoria</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Vieux Landat</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château De Villambis</td><td></td><td></td><td>Haut-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Capdet</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Donissan</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château L’Ermitage</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Lafon</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Lalande</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Liouner</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Semeillan-Mazeau</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Vieux Moulin</td><td></td><td></td><td>Listrac-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Bellevue De Tayac</td><td></td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Fortune</td><td></td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Pontac Lynch</td><td></td><td></td><td>Margaux</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Chemin Royal</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Duplessis</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Guitignan</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Myon De L’Enclos</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Pomeys</td><td></td><td></td><td>Moulis-En-Médoc</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Plantey</td><td></td><td></td><td>Pauillac</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château La Commanderie</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Coutelin Merville</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Picard</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Plantier Rose</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Saint Pierre De Corbian</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tour De Pez</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e">Château Tour Saint Fort</td><td></td><td></td><td>St.-Estèphe</td><td>Médoc</td><td>Bordeaux</td><td>Cru Bourgeois</td><td>Cru Bourgeois</td></tr>
+<tr><td class="e" title="Second wine: Petit-Figeac (formerly La Grange Neuve de Figeac)">Château Figeac</td><td>Petit-Figeac (formerly La Grange Neuve de Figeac)</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés A</td></tr>
+<tr><td class="e" title="Second wine: Aromes de Pavie; Château Tour Simard">Château Pavie</td><td>Aromes de Pavie; Château Tour Simard</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés A</td></tr>
+<tr><td class="e" title="Second wine: Tournelle de Beau-Séjour Bécot; La Gomerie (garage wine); Mademoiselle La Gomerie">Château Beau-Séjour Bécot</td><td>Tournelle de Beau-Séjour Bécot; La Gomerie (garage wine); Mademoiselle La Gomerie</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Croix de Beauséjour">Château Beauséjour Duffau-Lagarrosse</td><td>Croix de Beauséjour</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Annonce de Bélair-Monange">Château Bélair-Monange</td><td>Annonce de Bélair-Monange</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Croix Canon">Château Canon</td><td>Croix Canon</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Côte Mignon La Gaffelière">Château Canon la Gaffelière</td><td>Côte Mignon La Gaffelière</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Closerie de Fourtet">Clos Fourtet</td><td>Closerie de Fourtet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e">La Mondotte</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Murmure de Larcis Ducasse">Château Larcis Ducasse</td><td>Murmure de Larcis Ducasse</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Les Chênes de Macquin">Château Pavie Macquin</td><td>Les Chênes de Macquin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Mondot">Château Trolong Mondot</td><td>Mondot</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Dame de Trottevieille">Château Trottevieille</td><td>Dame de Trottevieille</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Virginie de Valandraud">Château Valandraud</td><td>Virginie de Valandraud</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Premier Grand Crus Classés B</td></tr>
+<tr><td class="e" title="Second wine: Badette Cuvée Prestige">Château Badette</td><td>Badette Cuvée Prestige</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Angelots de Balestard">Château Balestard la Tonnelle</td><td>Les Angelots de Balestard</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Terrasses de Barde-Haut">Château Barde-Haut</td><td>Les Terrasses de Barde-Haut</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Menuts de Bellefont Belcier">Château Bellefont Belcier</td><td>Les Menuts de Bellefont Belcier</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Tours de Bellevue">Château Bellevue</td><td>Les Tours de Bellevue</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Ailes de Berliquet">Château Berliquet</td><td>Les Ailes de Berliquet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Cadrans de Boutisse">Château Boutisse</td><td>Les Cadrans de Boutisse</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Cadets de Bon">Château Cadet-Bon</td><td>Les Cadets de Bon</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Cap d'Or de Mourlin">Château Cap de Mourlin</td><td>Cap d'Or de Mourlin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Folie de Chauvin">Château Chauvin</td><td>Folie de Chauvin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Charles de Sarpe">Château Clos de Sarpe</td><td>Charles de Sarpe</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Divin de Corbin">Château Corbin</td><td>Divin de Corbin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Corbin Michotte</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Chapelle de Labrie">Château Croix de Labrie</td><td>Chapelle de Labrie</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Hauts de Baleau">Château Côte de Baleau</td><td>Les Hauts de Baleau</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: D de Dassault">Château Dassault</td><td>D de Dassault</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Destieux</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Haut Faugères">Château Faugères</td><td>Haut Faugères</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Intuition de Fleur Cardinale">Château Fleur Cardinale</td><td>Intuition de Fleur Cardinale</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Magrez Fombrauge">Château Fombrauge</td><td>Magrez Fombrauge</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Fleur de Fonplégade">Château Fonplégade</td><td>Fleur de Fonplégade</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Château Cartier">Château Fonroque</td><td>Château Cartier</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Cèdres de Franc Mayne">Château Franc Mayne</td><td>Les Cèdres de Franc Mayne</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Charmes de Grand Corbin">Château Grand Corbin</td><td>Les Charmes de Grand Corbin</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Petit Corbin-Despagne">Château Grand Corbin-Despagne</td><td>Petit Corbin-Despagne</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Plantes de Grand Mayne">Château Grand Mayne</td><td>Les Plantes de Grand Mayne</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Guadet</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Château Haut-Sarpe Cuvée Prestige">Château Haut-Sarpe</td><td>Château Haut-Sarpe Cuvée Prestige</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: La Réserve de Jean Faure">Château Jean Faure</td><td>La Réserve de Jean Faure</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Mathilde de la Fleur Morange">Château La Fleur Morange</td><td>Mathilde de la Fleur Morange</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Laniote</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Hauts de Larmande">Château Larmande</td><td>Les Hauts de Larmande</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Tours de Laroque">Château Laroque</td><td>Les Tours de Laroque</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Hauts de Laroze">Château Laroze</td><td>Les Hauts de Laroze</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Confidences du Prieuré">Château Le Prieuré</td><td>Confidences du Prieuré</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Todeschini">Château Mangot</td><td>Todeschini</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Angelique de Monbousquet">Château Monbousquet</td><td>Angelique de Monbousquet</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Douves de Montlabert">Château Montlabert</td><td>Les Douves de Montlabert</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Montlisse</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Moulin du Cadet</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Peby Faugères</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Petit Faurie de Soutard</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Second de Ripeau">Château Ripeau</td><td>Second de Ripeau</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Rochebelle</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Rol Valentin</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Saint-Georges-Cote-Pavie</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Sansonnet</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Jardins de Soutard">Château Soutard</td><td>Les Jardins de Soutard</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Tour Baladoz</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Terrasses de Saint-Christophe">Château Tour Saint-Christophe</td><td>Les Terrasses de Saint-Christophe</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Angelots de Villemaurine">Château Villemaurine</td><td>Les Angelots de Villemaurine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Roches de Yon-Figeac">Château Yon-Figeac</td><td>Les Roches de Yon-Figeac</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Le Différent de Château de Ferrand">Château de Ferrand</td><td>Le Différent de Château de Ferrand</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Tour de Pressac">Château de Pressac</td><td>Tour de Pressac</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château la Commanderie</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château la Confession</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: La Couspaude Cuvée Tradition">Château la Couspaude</td><td>La Couspaude Cuvée Tradition</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château la Croizille</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Relais de la Dominique">Château la Dominique</td><td>Relais de la Dominique</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Prieuré la Marzelle">Château la Marzelle</td><td>Prieuré la Marzelle</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château la Serre</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: L’Esquisse de la Tour Figeac">Château la Tour Figeac</td><td>L’Esquisse de la Tour Figeac</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château le Chatelet</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Clos Badon Thunevin</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Anna de Clos Dubreuil">Clos Dubreuil</td><td>Anna de Clos Dubreuil</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Clos Saint-Julien</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Siran</td><td>No second wine</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Hauts de l'Oratoire">Clos de l'Oratoire</td><td>Les Hauts de l'Oratoire</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Cordeliers de Clos des Jacobins">Clos des Jacobins</td><td>Les Cordeliers de Clos des Jacobins</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Confidences du Couvent">Couvent des Jacobins</td><td>Confidences du Couvent</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e" title="Second wine: Les Cadrans de Lassègue">Lassegue</td><td>Les Cadrans de Lassègue</td><td></td><td>Saint-Émilion</td><td>Saint-Émilion</td><td>Bordeaux</td><td>Saint-Émilion 2022</td><td>Grand Crus Classés</td></tr>
+<tr><td class="e">Château Pétrus</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 4k</td></tr>
+<tr><td class="e" title="Second wine: Trilogie de Le Pin">Château Le Pin</td><td>Trilogie de Le Pin</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 4k</td></tr>
+<tr><td class="e">Saute-Loup Réserve de la Famille</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 1k</td></tr>
+<tr><td class="e" title="Second wine: Les Pensées de Lafleur">Château Lafleur</td><td>Les Pensées de Lafleur</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 1k</td></tr>
+<tr><td class="e">Château La Violette</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 1k</td></tr>
+<tr><td class="e" title="Second wine: La Petite Église">Château L'Église Clinet</td><td>La Petite Église</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 500</td></tr>
+<tr><td class="e" title="Second wine: Espérance de Trotanoy">Château Trotanoy</td><td>Espérance de Trotanoy</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td></tr>
+<tr><td class="e" title="Second wine: Gravette de Certan">Vieux Château Certan</td><td>Gravette de Certan</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td></tr>
+<tr><td class="e" title="Second wine: Duo de Conseillante">Château La Conseillante</td><td>Duo de Conseillante</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td></tr>
+<tr><td class="e" title="Second wine: Fleur de Clinet">Château Clinet</td><td>Fleur de Clinet</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td></tr>
+<tr><td class="e" title="Second wine: Blason de L'Évangile">Château L'Évangile</td><td>Blason de L'Évangile</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td></tr>
+<tr><td class="e" title="Second wine: L'Hospitalet de Gazin">Château Gazin</td><td>L'Hospitalet de Gazin</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td></tr>
+<tr><td class="e" title="Second wine: Fugue de Nénin">Château Nénin</td><td>Fugue de Nénin</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td></tr>
+<tr><td class="e" title="Second wine: Le Benjamin de Beauregard">Château Beauregard</td><td>Le Benjamin de Beauregard</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&gt; 100</td></tr>
+<tr><td class="e" title="Second wine: Le Carillon de Rouget">Château Rouget</td><td>Le Carillon de Rouget</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e" title="Second wine: La Pointe II">Château La Pointe</td><td>La Pointe II</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château Clos René</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e" title="Second wine: Chantalouette">Château de Sales</td><td>Chantalouette</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château Bourgneuf</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château Certan de May</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château La Fleur-Pétrus</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château Latour à Pomerol</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château Hosanna</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château Le Gay</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château La Fleur de Gay</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château Bon Pasteur</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château La Croix de Gay</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
+<tr><td class="e">Château Lagrange</td><td>No second wine</td><td></td><td>Pomerol</td><td>Pomerol</td><td>Bordeaux</td><td>None</td><td>&lt; 100</td></tr>
 </tbody>
 </table>
 </div>
@@ -469,13 +480,20 @@ mark{background:color-mix(in srgb,var(--accent) 25%,transparent);color:inherit;b
 (()=>{const tb=document.querySelector("tbody"),rows=[...tb.rows],f=document.querySelector(".filter"),count=document.querySelector(".count");
 const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 rows.forEach(r=>[...r.cells].forEach(c=>c.dataset.t=c.textContent));
-const run=()=>{const terms=fold(f.value).split(",").map(t=>t.trim()).filter(Boolean);let n=0;
-  rows.forEach(r=>{const ok=terms.every(t=>[...r.cells].some(c=>fold(c.dataset.t).includes(t)));r.hidden=!ok;if(ok)n++;
+// Classification buttons: independent on/off, all on at first; the last one on cannot be turned off. "Other" = any classification not named on a button.
+const seg=[...document.querySelectorAll(".seg button")], named=seg.map(b=>b.dataset.c).filter(Boolean), CI=[...document.querySelectorAll("thead th")].findIndex(th=>th.textContent.trim()==="Classification");
+const cls=r=>{const v=r.cells[CI].dataset.t;return named.find(k=>v.startsWith(k))??""};
+seg.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")==="true";if(on&&seg.filter(x=>x.getAttribute("aria-pressed")==="true").length===1)return;b.setAttribute("aria-pressed",!on);run();}));
+const run=()=>{const terms=fold(f.value).split(",").map(t=>t.trim()).filter(Boolean);let n=0;const onC=seg.filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.c);
+  rows.forEach(r=>{const ok=onC.includes(cls(r))&&terms.every(t=>[...r.cells].some(c=>fold(c.dataset.t).includes(t)));r.hidden=!ok;if(ok)n++;
     [...r.cells].forEach(c=>{let h=c.dataset.t.replace(/&/g,"&amp;").replace(/</g,"&lt;");if(ok&&terms.length){const s=fold(c.dataset.t);const marks=[];terms.forEach(t=>{let i=-1;while((i=s.indexOf(t,i+1))>=0)marks.push([i,i+t.length])});
       if(marks.length){marks.sort((a,b)=>a[0]-b[0]);let o="",p=0;for(const [a,b] of marks){if(a<p)continue;o+=esc(c.dataset.t.slice(p,a))+"<mark>"+esc(c.dataset.t.slice(a,b))+"</mark>";p=b}h=o+esc(c.dataset.t.slice(p))}}c.innerHTML=h})});
-  count.textContent=terms.length?n+" of "+rows.length:rows.length+" estates";};
+  count.textContent=n<rows.length?n+" of "+rows.length:rows.length+" estates";};
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
 f.addEventListener("input",run);run();
+// Second Wine switch: shows or hides that column (2nd); remembered in this browser.
+const sw=document.querySelector(".sw"),tbl=document.querySelector("table"),setSw=on=>{sw.setAttribute("aria-checked",on);tbl.classList.toggle("no2",!on);try{localStorage.setItem("wineSecond",on?"1":"0")}catch(e){}};
+let s2="0";try{s2=localStorage.getItem("wineSecond")??"0"}catch(e){}setSw(s2!=="0");sw.addEventListener("click",()=>setSw(sw.getAttribute("aria-checked")!=="true"));
 document.querySelectorAll("thead th").forEach((th,i)=>th.addEventListener("click",()=>{const s=th.getAttribute("aria-sort"),nx=s==="ascending"?"descending":s==="descending"?null:"ascending";
   document.querySelectorAll("thead th").forEach(x=>x.removeAttribute("aria-sort"));if(nx)th.setAttribute("aria-sort",nx);
   const key=r=>r.cells[i].dataset.t,num=v=>v!==""&&!isNaN(v);
